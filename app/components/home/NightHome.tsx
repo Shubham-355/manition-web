@@ -104,7 +104,7 @@ const TILES: Tile[] = [
     key: "fern", scene: "chaosgame", poster: T("chaosgame"), frame: "plaster",
     prompt: "\"roll four matrices at random until a fern grows\"",
     mount: { kind: "easel" },
-    place: "left:-3.5%; bottom:3%; width:clamp(190px,20vw,300px); z-index:26;",
+    place: "left:2.5%; bottom:3%; width:clamp(190px,20vw,300px); z-index:26;",
   },
   {
     key: "turing", scene: "turing", poster: T("turing"), frame: "plaster",
