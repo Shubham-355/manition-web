@@ -16,12 +16,21 @@
   .h3 .pr-doors{ max-width:420px !important; }
   .h3 .pr-doors > div{ transform:scale(.62) !important; transform-origin:50% 100% !important; }
   .h3 .pr-tablewrap{ overflow-x:auto !important; }
+  /* inside the scrolling box the header row would stick 68px down and cover the first row */
+  .h3 .pr-headrow{ position:relative !important; top:auto !important; }
   .h3 .pr-table{ min-width:560px !important; }
   .h3 .pr-sticky{ position:sticky !important; left:0 !important; z-index:2 !important; background:#121214 !important; }
   .h3 .pr-head{ padding-top:100px !important; }
   .h3 .pr-hidem{ display:none !important; }
   .h3 .pr-cta{ grid-template-columns:minmax(0,1fr) !important; }
 }
+/* on phones the four columns fit once the cells tighten, so the comparison needs no sideways scroll */
+@media (max-width:600px){
+  .h3 .pr-table{ min-width:0 !important; }
+  .h3 .pr-table [role=cell], .h3 .pr-table [role=columnheader]{ padding:14px 6px !important; font-size:13px !important; }
+  .h3 .pr-table .pr-sticky{ padding-left:14px !important; }
+}
+
 
 /* ===== Blog ===== */
 @keyframes blPulse { 0%{ box-shadow:0 0 0 0 rgba(255,91,31,.6); } 70%{ box-shadow:0 0 0 10px rgba(255,91,31,0); } 100%{ box-shadow:0 0 0 0 rgba(255,91,31,0); } }

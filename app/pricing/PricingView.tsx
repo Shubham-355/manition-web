@@ -124,7 +124,7 @@ export default function PricingView({ fontClass }: { fontClass: string }) {
           <h2 data-reveal="1" style={css(H2)}>Compare plans</h2>
           <div className="pr-tablewrap" style={css(`${CARD} border-radius:22px;`)}>
             <div className="pr-table" role="table" style={css("position:relative;")}>
-              <div role="row" style={css("position:sticky; top:68px; z-index:3; display:grid; grid-template-columns:1.6fr repeat(3,minmax(0,1fr)); background:rgba(18,18,20,.94); backdrop-filter:blur(10px); border-bottom:1px solid rgba(237,234,227,.1); border-radius:22px 22px 0 0;")}>
+              <div role="row" className="pr-headrow" style={css("position:sticky; top:68px; z-index:3; display:grid; grid-template-columns:1.6fr repeat(3,minmax(0,1fr)); background:rgba(18,18,20,.94); backdrop-filter:blur(10px); border-bottom:1px solid rgba(237,234,227,.1); border-radius:22px 22px 0 0;")}>
                 <span role="columnheader" className="pr-sticky mono" style={css("padding:18px 22px; font-size:11.5px; letter-spacing:.12em; color:#a9a59d;")}>FEATURE</span>
                 <span role="columnheader" style={css("padding:18px 16px; font-weight:500; font-size:15px;")}>Free</span>
                 <span role="columnheader" style={css("padding:18px 16px; font-weight:500; font-size:15px; color:#FF5B1F; background:rgba(255,91,31,.03);")}>Pro</span>

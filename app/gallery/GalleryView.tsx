@@ -84,13 +84,15 @@ export default function GalleryView({ fontClass }: { fontClass: string }) {
   const setsRef = useRef<HTMLElement>(null);
   const formRef = useRef<HTMLDivElement>(null);
 
-  /* which set is on screen, and whether the selector has scrolled away under the nav */
+  /* which set is on screen, and whether the selector has scrolled away under the nav (but not once the last set is gone too) */
   useEffect(() => {
     const onScroll = () => {
       const sel = setsRef.current;
-      setStuck(sel ? sel.getBoundingClientRect().bottom < 70 : false);
+      const sets = document.querySelectorAll<HTMLElement>("[data-set]");
+      const last = sets[sets.length - 1];
+      setStuck(!!sel && sel.getBoundingClientRect().bottom < 70 && (!last || last.getBoundingClientRect().bottom > 160));
       let a = 0;
-      document.querySelectorAll<HTMLElement>("[data-set]").forEach((e) => {
+      sets.forEach((e) => {
         if (e.getBoundingClientRect().top < 200) a = +(e.getAttribute("data-set") || 0);
       });
       setActive(a);
