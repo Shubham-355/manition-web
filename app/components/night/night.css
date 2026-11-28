@@ -91,12 +91,14 @@ html:has(.h3), html:has(.h3) body { background:#0A0A0B; }
   .h3 .h3-quiet { min-height:0 !important; }
 }
 @media (min-width:901px){ .h3 .h3-mmenu { display:none !important; } }
+/* tablets have an empty band between the buttons and the horizon: the moon rises there instead of hiding off the edge */
+@media (min-width:560px) and (max-width:768px){ .h3 .h3-hero .h3-moon { right:4% !important; top:37% !important; } }
 @media (max-width:768px){
   .h3 .h3-hide-m { display:none !important; }
   .h3 .h3-moon { right:-26% !important; top:11% !important; height:30% !important; opacity:.5; }
   .h3 .h3-moon [data-moon^="drip"], .h3 .h3-moon [data-moon="ripple"] { display:none !important; }
-  .h3 .h3-board { left:auto !important; right:-6% !important; bottom:22% !important; width:min(230px,58vw) !important; }
-  .h3 .h3-dice { left:3% !important; right:auto !important; bottom:5% !important; width:min(190px,48vw) !important; }
+  /* the board's art sits 11-43% across its drawing (centre at 27%): this keeps it centred, ~200px on a phone and capped on tablets */
+  .h3 .h3-board { left:calc(50% - min(44vw, 232px)) !important; right:auto !important; bottom:6% !important; width:min(163vw, 860px) !important; }
   .h3 .h3-hero { height:100svh !important; min-height:640px !important; }
   .h3 .h3-hero-h { font-size:min(64px,15.5vw) !important; }
   .h3 .h3-ctas > a { flex:1 1 200px; justify-content:center; }

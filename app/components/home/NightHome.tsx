@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { parseStyle as css } from "../../lib/css";
 import ManitionDemo from "../film/ManitionDemo";
@@ -9,7 +9,7 @@ import { WaitlistForm } from "../Interactive";
 import { RENDERED } from "../scene-videos";
 import { WAVE_D } from "./wave-path";
 import { useNightMotion } from "./motion";
-import { PROPS, diceMount, type PropKind } from "./props";
+import { PROPS, type PropKind } from "./props";
 import NightNav from "../night/NightNav";
 import NightFooter from "../night/NightFooter";
 import "../night/night.css";
@@ -213,12 +213,11 @@ function Easel({ children }: { children: ReactNode }) {
   );
 }
 
-/* a prop drawn in code (see props.ts); the dice's fern sways once mounted */
+/* a prop drawn in code (see props.ts) */
 function Prop({ kind, style, label }: { kind: PropKind; style: string; label?: string }) {
   const host = useRef<HTMLDivElement>(null);
   const u = "mn" + useId().replace(/[^a-zA-Z0-9]/g, "") + "_";
   const html = useMemo(() => ({ __html: PROPS[kind](u) }), [kind, u]);
-  useEffect(() => (kind === "dice" && host.current ? diceMount(host.current) : undefined), [kind]);
   const a11y = label ? { role: "img", "aria-label": label } : { "aria-hidden": true };
   return <div ref={host} {...a11y} style={css(style)} dangerouslySetInnerHTML={html} />;
 }
@@ -407,19 +406,10 @@ export default function NightHome({ fontClass }: { fontClass: string }) {
         </div>
         <div aria-hidden="true" className="h3-hide-m" style={css("position:absolute; right:calc(3% + 14%); top:64%; width:8%; height:22%; background:linear-gradient(180deg, rgba(244,233,208,.12), rgba(244,233,208,0)); filter:blur(8px); pointer-events:none;")} />
         <div data-par="0.5" aria-hidden="true" style={css("position:absolute; inset:0; pointer-events:none;")}>
-          <div className="h3-board" data-tilt="0.7,4.4" style={css("position:absolute; left:63%; bottom:33%; width:clamp(380px,42vw,620px); transform:translateY(4.4%); transform-origin:50% 100%;")}>
+          {/* the one grounded prop: on the open floor between the buttons and the moon's sweep, its chalk tail trailing toward the drip */}
+          <div className="h3-board" data-tilt="0.7,4.4" style={css("position:absolute; left:40%; bottom:8%; width:clamp(560px,min(57vw,92vh),900px); transform:translateY(4.4%); transform-origin:50% 100%;")}>
             <div aria-hidden="true" style={css("position:absolute; left:12%; right:4%; bottom:1%; height:7%; border-radius:50%; background:radial-gradient(ellipse, rgba(4,2,6,.8), rgba(4,2,6,0) 70%); filter:blur(8px);")} />
             <Prop kind="easel" style="position:relative; display:block; width:100%;" />
-          </div>
-          <div className="h3-dice" data-tilt="1,0" style={css("position:absolute; left:46%; bottom:18%; width:clamp(240px,min(28vw,44.8vh),420px); transform-origin:21% 87%;")}>
-            <Prop kind="dice" style="position:relative; display:block; width:100%;" />
-          </div>
-          <div className="h3-hide-m" style={css("position:absolute; right:calc(5% + 24px); bottom:25%; width:clamp(84px,7.8vw,120px);")}>
-            <div data-bob="5,10,1" style={css("position:relative;")}>
-              <Prop kind="orb" style="position:relative; display:block; width:100%;" />
-            </div>
-            <div data-bobsh="1" style={css("position:absolute; left:18%; top:calc(100% + 46px); width:96%; height:12px; border-radius:50%; background:rgba(4,2,6,.75); filter:blur(5px); transform:skewX(-40deg);")} />
-            <div aria-hidden="true" style={css("position:absolute; left:-22%; top:calc(100% + 38px); width:52%; height:14px; border-radius:50%; background:radial-gradient(ellipse, rgba(255,190,130,.5), rgba(255,140,80,0) 70%); filter:blur(3px);")} />
           </div>
         </div>
         <div aria-hidden="true" style={css("position:absolute; left:0; top:0; bottom:0; width:70%; background:radial-gradient(ellipse at 18% 48%, rgba(10,10,11,.62), rgba(10,10,11,0) 62%); pointer-events:none;")} />

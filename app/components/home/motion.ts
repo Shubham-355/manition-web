@@ -51,7 +51,6 @@ export function useNightMotion(rootRef: RefObject<HTMLElement | null>, joined: b
       glide: o<SVGElement>("[data-fglide]"),
       cur: o("[data-cursor]"),
       curL: o("[data-cursor-label]"),
-      ring: o<SVGElement>("[data-ring]"),
       glass: o("[data-prop=\"I1-I3\"]"),
       qlight: o<SVGSVGElement>("[data-qlight]"),
       moon: {} as Record<string, SVGElement>,
@@ -152,8 +151,7 @@ export function useNightMotion(rootRef: RefObject<HTMLElement | null>, joined: b
             sh.style.opacity = String(0.6 + y / 30);
           }
         });
-        if (els.ring && !reduce) els.ring.style.strokeDashoffset = String(-(t * 60) % 460);
-
+  
         /* the moon is a unit circle: the radius turns, its cosine drips to the ground */
         const M = els.moon;
         if (M.r) {
