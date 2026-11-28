@@ -241,12 +241,12 @@ export default function FeaturesView({ fontClass }: { fontClass: string }) {
       <section className="ft-hero" style={css("position:relative; isolation:isolate; height:clamp(560px,46vw,620px); overflow:hidden; background:linear-gradient(180deg,#0A0A0B 0%,#1d1220 22%,#2A1A2E 40%,#5a2f3a 58%,#B5655A 72%,#d98a5c 76%);")}>
         <Stars place="left:0; right:0; top:0; height:45%;" opacity={0.3} />
         <div data-par="0.2" aria-hidden="true" style={css("position:absolute; inset:0; pointer-events:none;")}>
-          <div style={css("position:absolute; left:-6%; top:50%; width:60%; height:52%; background:radial-gradient(ellipse 50% 50% at 30% 100%, rgba(255,190,120,.55), rgba(255,120,60,.18) 45%, rgba(255,91,31,0) 75%);")} />
-          <div style={css("position:absolute; left:calc(9% - 60px); top:calc(76% - 106px); width:212px; height:106px; overflow:hidden;")}>
+          <div style={css("position:absolute; left:24%; top:50%; width:60%; height:52%; background:radial-gradient(ellipse 50% 50% at 30% 100%, rgba(255,190,120,.55), rgba(255,120,60,.18) 45%, rgba(255,91,31,0) 75%);")} />
+          <div style={css("position:absolute; left:calc(39% - 106px); top:calc(76% - 106px); width:212px; height:106px; overflow:hidden;")}>
             <div style={css("position:absolute; left:60px; top:60px; width:92px; height:92px; border-radius:50%; background:radial-gradient(circle at 40% 60%, #fff4dc, #ffc98a 50%, #ff8a4a); box-shadow:0 0 50px 16px rgba(255,150,80,.4);")} />
           </div>
         </div>
-        <Ground top="76%" tint="linear-gradient(180deg, rgba(217,138,92,.35), rgba(10,10,11,0) 40%), radial-gradient(ellipse 40% 80% at 12% 0%, rgba(255,160,90,.25), rgba(255,160,90,0) 70%)" />
+        <Ground top="76%" tint="linear-gradient(180deg, rgba(217,138,92,.35), rgba(10,10,11,0) 40%), radial-gradient(ellipse 40% 80% at 40% 0%, rgba(255,160,90,.25), rgba(255,160,90,0) 70%)" />
         <div data-par="0.6" aria-hidden="true" className="ft-bench" style={css("position:absolute; right:-2%; bottom:6%; width:min(980px,68%); aspect-ratio:2000/900; pointer-events:none;")}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/v3/f-bench.webp" alt="" style={css("position:absolute; inset:0; width:100%; height:100%; filter:drop-shadow(-4px 3px 0 rgba(255,200,140,.12));")} />

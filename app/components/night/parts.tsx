@@ -30,12 +30,16 @@ export function Stars({ place, opacity, size = 900, pos = "", mask = "-webkit-ma
 }
 
 /** The ground plane below a header's horizon, with a tint laid over it. */
+/* the header floor fades into the page below over its last ~140px, so there is no seam where the header ends */
+export const FLOOR_FADE = "position:absolute; left:0; right:0; bottom:0; height:min(140px,70%); background:linear-gradient(180deg, rgba(10,10,11,0), #0A0A0B); pointer-events:none;";
+
 export function Ground({ top, tint, imgStyle = "" }: { top: string; tint?: string; imgStyle?: string }) {
   return (
     <div aria-hidden="true" style={css(`position:absolute; left:0; right:0; top:${top}; bottom:0; overflow:hidden; pointer-events:none;`)}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/v3/ground.webp" alt="" style={css(`position:absolute; left:50%; top:0; width:max(100%,1800px); transform:translateX(-50%); display:block; ${imgStyle}`)} />
       {tint && <div style={css(`position:absolute; inset:0; background:${tint};`)} />}
+      <div style={css(FLOOR_FADE)} />
     </div>
   );
 }

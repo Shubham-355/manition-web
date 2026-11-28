@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { parseStyle as css } from "../lib/css";
 import NightShell from "../components/night/NightShell";
-import { CARD, EYEBROW, GridBg, Stars } from "../components/night/parts";
+import { CARD, EYEBROW, FLOOR_FADE, GridBg, Stars } from "../components/night/parts";
 import { CATEGORIES, POPULAR, type Block } from "../components/docs-content";
 
 /* one hand-drawn tile per category, in CATEGORIES order */
@@ -82,6 +82,7 @@ export default function DocsView({ fontClass }: { fontClass: string }) {
         <div aria-hidden="true" style={css("position:absolute; left:0; right:0; top:74%; bottom:0; overflow:hidden; pointer-events:none;")}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/v3/ground.webp" alt="" style={css("position:absolute; left:50%; top:0; width:max(100%,1800px); transform:translateX(-50%); display:block; opacity:.75;")} />
+          <div style={css(FLOOR_FADE)} />
         </div>
         <div aria-hidden="true" style={css(`position:absolute; left:50%; top:30%; width:min(1000px,130vw); height:80%; transform:translateX(-50%); background:radial-gradient(ellipse 48% 44% at 50% 62%, rgba(255,200,130,.42), rgba(255,140,60,.14) 45%, rgba(255,91,31,0) 72%); opacity:${words.length ? 1 : focus ? 0.85 : 0.65}; transition:opacity .5s; pointer-events:none;`)} />
         <div data-par="0.5" aria-hidden="true" style={css("position:absolute; left:0; right:0; bottom:2%; display:flex; justify-content:center; pointer-events:none;")}>

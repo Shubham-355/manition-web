@@ -36,9 +36,10 @@
 }
 @media (max-width:600px){
   .h3 .bl-posts{ grid-template-columns:minmax(0,1fr) !important; }
-  /* the highest birds and the moon would sit on the words: keep the corner for the moon, drop two birds */
+  /* the highest birds would sit on the words: drop two */
   .h3 .bl-hidep{ display:none !important; }
-  .h3 .bl-moon{ right:-14% !important; top:4% !important; }
+  /* on phones the moon drops into the gap between the text and the book, behind the birds, clear of the headline */
+  .h3 .bl-moon{ right:-8% !important; top:47% !important; width:150px !important; }
 }
 
 /* ===== Features ===== */

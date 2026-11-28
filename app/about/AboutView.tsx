@@ -55,7 +55,7 @@ export default function AboutView({ fontClass }: { fontClass: string }) {
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/v3/a-wall.webp" alt="" style={css("position:absolute; inset:0; width:100%; height:100%; filter:brightness(.3) saturate(.8) sepia(.25); -webkit-mask-image:linear-gradient(90deg, transparent 0%, transparent 28%, #000 42%, #000 92%, transparent 100%); mask-image:linear-gradient(90deg, transparent 0%, transparent 28%, #000 42%, #000 92%, transparent 100%);")} />
-            <div style={css("position:absolute; left:44.6%; top:95.5%; width:30%; height:30%; background:linear-gradient(100deg, rgba(255,150,80,.45), rgba(255,91,31,0) 80%); transform:skewX(-50deg); transform-origin:0 0; filter:blur(6px);")} />
+            <div style={css("position:absolute; left:44.6%; top:95.5%; width:30%; height:30%; background:linear-gradient(100deg, rgba(255,150,80,.45), rgba(255,91,31,0) 80%); transform:skewX(-50deg); transform-origin:0 0; filter:blur(6px); -webkit-mask-image:linear-gradient(180deg,#000 20%,transparent 85%); mask-image:linear-gradient(180deg,#000 20%,transparent 85%);")} />
           </div>
         </div>
         <div className="ab-head" style={css("position:relative; z-index:3; max-width:1360px; margin:0 auto; padding:clamp(120px,11vw,140px) clamp(16px,4vw,40px) 0;")}>

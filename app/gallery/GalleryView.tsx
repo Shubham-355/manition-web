@@ -6,7 +6,7 @@ import { parseStyle as css } from "../lib/css";
 import NightShell from "../components/night/NightShell";
 import GalleryVideo from "../components/GalleryVideo";
 import { WaitlistForm } from "../components/Interactive";
-import { CARD, EYEBROW, GridBg, Stars } from "../components/night/parts";
+import { CARD, EYEBROW, FLOOR_FADE, GridBg, Stars } from "../components/night/parts";
 import { SETS, type Card } from "./gallery-sets";
 
 const poster = (s: string) => `/scenes/${s}.jpg`;
@@ -25,8 +25,8 @@ const SET_ICONS: ReactNode[] = [
 
 /* frames hanging down the moonlit corridor in the header, nearest first */
 const CORRIDOR = [
-  { x: "3%", y: "42%", w: "clamp(150px,17vw,250px)", src: "g-frame-gilt", ar: "480/380", sc: "chaosgame", po: 0.75, br: 1, bob: "3,11,0,0.6" },
-  { x: "80%", y: "40%", w: "clamp(140px,16vw,230px)", src: "g-frame-bone", ar: "440/350", sc: "lorenz", po: 0.75, br: 0.95, bob: "3,12,1.4,0.6" },
+  { x: "3%", y: "52%", w: "clamp(130px,14vw,210px)", src: "g-frame-gilt", ar: "480/380", sc: "chaosgame", po: 0.75, br: 1, bob: "3,11,0,0.6" },
+  { x: "80%", y: "55%", w: "clamp(120px,14vw,200px)", src: "g-frame-bone", ar: "440/350", sc: "lorenz", po: 0.75, br: 0.95, bob: "3,12,1.4,0.6" },
   { x: "23%", y: "50%", w: "clamp(90px,10vw,150px)", src: "g-frame-card", ar: "400/320", sc: "dejong", po: 0.55, br: 0.8, bob: "2,10,2,0.5" },
   { x: "70%", y: "52%", w: "clamp(80px,9vw,130px)", src: "g-frame-gilt", ar: "480/380", sc: "", po: 0, br: 0.7, bob: "2,13,3,0.5" },
   { x: "39%", y: "60%", w: "clamp(50px,5vw,80px)", src: "g-frame-bone", ar: "440/350", sc: "", po: 0, br: 0.55, bob: "1.5,9,4,0.4" },
@@ -164,12 +164,14 @@ export default function GalleryView({ fontClass }: { fontClass: string }) {
           <img src="/v3/ground.webp" alt="" style={css("position:absolute; left:50%; top:0; width:max(100%,1800px); transform:translateX(-50%); display:block;")} />
           <div style={css("position:absolute; inset:0; background:linear-gradient(180deg, rgba(40,40,60,.35), rgba(10,10,11,0) 60%);")} />
           <div style={css("position:absolute; left:calc(58% - 3px); top:0; width:6px; height:100%; background:linear-gradient(180deg, rgba(244,233,208,.45), rgba(244,233,208,0)); filter:blur(2px);")} />
+          <div style={css(FLOOR_FADE)} />
         </div>
         <div data-par="0.5" className="gl-corr" aria-hidden="true" style={css("position:absolute; inset:0; pointer-events:none;")}>
           {CORRIDOR.map((f, i) => (
             <div key={i} style={css(`position:absolute; left:${f.x}; top:${f.y}; width:${f.w};`)}>
-              <span style={css(`${STRING} left:30%; height:260px;`)} />
-              <span style={css(`${STRING} right:30%; height:310px;`)} />
+              {/* short threads that fade out above the frame, so none runs up through the header text */}
+              <span style={css(`${STRING} left:30%; height:110px;`)} />
+              <span style={css(`${STRING} right:30%; height:140px;`)} />
               <div data-bob={f.bob} style={css(`position:relative; aspect-ratio:${f.ar};`)}>
                 {f.sc && (
                   // eslint-disable-next-line @next/next/no-img-element
