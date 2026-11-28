@@ -606,8 +606,8 @@ export default function NightHome({ fontClass }: { fontClass: string }) {
           </div>
         </div>
         <div aria-hidden="true" className="h3-hide-t" style={css("position:absolute; right:calc(30% - 22px); top:38%; width:130px; height:11px; border-radius:50%; background:rgba(4,2,8,.75); filter:blur(7px); transform:skewX(-40deg); pointer-events:none;")} />
-        {/* the lamp's light: a conic cone aimed from the shade at the floor under "explain", a pool, drifting dust (laid out in motion.ts) */}
-        <div data-qbeam="1" className="h3-hide-t" aria-hidden="true" style={css("position:absolute; inset:0; pointer-events:none;")}>
+        {/* the lamp's light: a conic cone aimed from the shade at the floor under "explain", a pool, drifting dust (laid out in motion.ts); it fades out before the section edge so the cone never ends in a cut */}
+        <div data-qbeam="1" className="h3-hide-t" aria-hidden="true" style={css("position:absolute; inset:0; pointer-events:none; -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 97%); mask-image:linear-gradient(180deg,#000 72%,transparent 97%);")}>
           <div data-qcone="1" style={css("position:absolute; left:0; top:0; width:0; height:0; transform-origin:50% 0;")} />
           <div data-qpool="1" style={css("position:absolute; left:0; top:0; width:0; height:0; border-radius:50%;")} />
         </div>
